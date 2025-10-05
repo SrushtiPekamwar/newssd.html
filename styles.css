@@ -1,0 +1,163 @@
+/* styles.css */
+html { scroll-behavior: smooth; }
+
+:root {
+  --chip-bg: #f1f5f9;
+  --shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+/* Smooth horizontal scrollbars for wide tables */
+.nice-scrollbar::-webkit-scrollbar { height: 10px; }
+.nice-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+.nice-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+/* Card */
+.card {
+  border-radius: 1.5rem;
+  background-color: #ffffff;
+  box-shadow: var(--shadow);
+  border: 1px solid #e2e8f0;
+  padding: 1.5rem;
+}
+@media (min-width: 768px) {
+  .card { padding: 2rem; }
+}
+
+/* Section title */
+.section-title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* Chips */
+.chip {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: inline-block;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+}
+.chip:hover { background-color: #f1f5f9; }
+
+.chip-blue { background-color: #eff6ff; }
+.chip-blue:hover { background-color: #dbeafe; }
+
+.chip-green { background-color: #f0fdf4; }
+.chip-green:hover { background-color: #dcfce7; }
+
+.chip-amber { background-color: #fffbeb; }
+.chip-amber:hover { background-color: #fef3c7; }
+
+.chip-purple { background-color: #faf5ff; }
+.chip-purple:hover { background-color: #f3e8ff; }
+
+/* Pretty table */
+.pretty-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+.pretty-table thead th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+.pretty-table tbody td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #f1f5f9;
+}
+.pretty-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* Muted rows */
+.muted { opacity: 0.7; }
+
+/* ========= STATUS STYLES ========= */
+.row-done {
+  background: #ecfdf5;              /* green-50 */
+  border-left: 6px solid #10b981;   /* emerald-500 */
+  opacity: 0.6;                     /* faded to look completed */
+}
+
+.row-upcoming {
+  background: #fed7aa;              /* orange-200 */
+  border-left: 6px solid #ea580c;   /* stronger orange */
+  opacity: 0.95;                    /* stands out more */
+}
+
+/* Keep alternating rows readable */
+.pretty-table tbody tr.row-done:nth-child(even) {
+  background: #d1fae5;
+  opacity: 0.6;
+}
+.pretty-table tbody tr.row-upcoming:nth-child(even) {
+  background: #fdba74;
+  opacity: 0.95;
+}
+
+/* Badges beside exam titles */
+.status-badge {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  font-weight: 600;
+  margin-left: .5rem;
+  vertical-align: middle;
+}
+.status-badge.done {
+  color: #065f46;
+  background: #a7f3d0;
+  border: 1px solid #34d399;
+}
+.status-badge.upcoming {
+  color: #7c2d12;
+  background: #fb923c;
+  border: 1px solid #ea580c;
+}
+
+/* Strike-through titles for done rows */
+.row-done .exam-title {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+/* ========= LINK STYLES ========= */
+a {
+  color: #2563eb;                 /* blue-600 */
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #1e40af;                 /* blue-800 */
+}
+
+/* Links inside tables */
+.pretty-table a {
+  color: #1d4ed8;                 /* blue-700 */
+  font-weight: 500;
+}
+.pretty-table a:hover {
+  color: #1e3a8a;                 /* darker hover */
+}
+
+/* Fake/missing links → gray, not clickable */
+.pretty-table td a:not([href]),
+.pretty-table td a[href=""],
+.pretty-table td a[href="#"] {
+  color: #9ca3af;                 /* gray-400 */
+  text-decoration: none;
+  pointer-events: none;
+}
